@@ -49,6 +49,12 @@ html[lang="en"]{
   --font-text:"Google Sans","A2Z web","Pretendard Variable",Pretendard,sans-serif;
   --font-mono:"Google Sans","A2Z web","Pretendard Variable",Pretendard,sans-serif;
 }
+/* KO mode: English and numbers inside cards and boxes use Google Sans; Hangul keeps A2Z / KIMM */
+html[lang="ko"] :is(.spec,.anat,.rules li,.hier .h){
+  --font-text:"Google Sans","A2Z web","Pretendard Variable",Pretendard,sans-serif;
+  --font-head:"Google Sans","KIMM web","A2Z web","Pretendard Variable",Pretendard,sans-serif;
+  font-family:var(--font-text);
+}
 html[data-theme="dark"]{
   color-scheme:dark;
   --primary:#F5F0E0; --primary-active:#FFFFFF; --on-primary:#0A1A1A;
