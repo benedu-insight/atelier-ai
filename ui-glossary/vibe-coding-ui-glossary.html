@@ -54,7 +54,7 @@ html[lang="en"]{
   --font-mono:"Google Sans","A2Z web","Pretendard Variable",Pretendard,sans-serif;
 }
 /* KO mode: English and numbers inside cards and boxes use Google Sans; Hangul keeps A2Z / KIMM */
-html[lang="ko"] :is(.card,.fcard,.pb,.res,.yt,.hv,.formula,dialog){
+html[lang="ko"] :is(.card,.fcard,.pb,.res,.yt,.hv,.formula,dialog,.lmx,.lcard,.lin,.lask){
   --font-text:"Google Sans","A2Z web","Pretendard Variable",Pretendard,sans-serif;
   --font-head:"Google Sans","KIMM web","A2Z web","Pretendard Variable",Pretendard,sans-serif;
   font-family:var(--font-text);
@@ -299,6 +299,69 @@ html[lang="en"] .core{font-weight:600;letter-spacing:.3px}
 @keyframes k-knob2{0%,20%{transform:none}45%,70%{transform:translateX(34px)}95%,100%{transform:none}}
 .an-knob2{animation:k-knob2 2.8s var(--ease-io) infinite}
 
+
+/* ===== Programming language map ===== */
+.lmx{background:var(--surface-card);border:1px solid var(--hairline);border-radius:var(--r-xl);padding:20px 20px 16px}
+.ldoms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.ldom{border:1.5px solid var(--hairline);background:var(--canvas);color:var(--body);border-radius:var(--r-pill);padding:7px 14px;font:600 13px/1 var(--font-text);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.ldom:hover{border-color:var(--ink)}
+.ldom[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.lscroll{overflow-x:auto;scrollbar-width:thin;margin:0 -4px;padding:0 4px}
+.ltab{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;font-size:13px}
+.ltab th,.ltab td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--hairline)}
+.ltab thead th{font:700 12px/1.3 var(--font-text);color:var(--muted);vertical-align:bottom;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.ltab tbody th{text-align:left;position:sticky;left:0;background:var(--surface-card);z-index:1;padding-left:4px}
+.ltab tbody tr:last-child th,.ltab tbody tr:last-child td{border-bottom:0}
+.ltab tbody tr:hover td,.ltab tbody tr:hover th{background:var(--surface-strong)}
+.ltab .on{background:color-mix(in srgb,var(--brand-pink) 16%,transparent)}
+.ltab tbody tr:hover .on{background:color-mix(in srgb,var(--brand-pink) 24%,transparent)}
+.lrow{border:0;background:none;padding:2px 0;cursor:pointer;font:700 14px/1.3 var(--font-text);color:var(--ink);white-space:nowrap}
+.lrow:hover{text-decoration:underline}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle}
+.dot.d1{background:var(--ink)}
+.dot.d2{border:2px solid var(--ink);background:transparent}
+.llegend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+.llegend span{display:inline-flex;align-items:center;gap:6px}
+.llegend .dot{width:11px;height:11px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:20px}
+.lcard{display:flex;flex-direction:column;gap:12px;background:var(--surface-card);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:20px;transition:opacity .25s,transform .25s var(--ease-out),box-shadow .25s}
+.lcard[hidden]{display:none}
+.lcard.dim{opacity:.32}
+.lcard.flash{box-shadow:0 0 0 3px var(--brand-pink)}
+.lc-top{display:flex;gap:12px;align-items:center}
+.ltile{flex:none;width:46px;height:46px;border-radius:var(--r-md);background:var(--surface-dark);color:var(--on-dark);display:grid;place-items:center;font:700 15px/1 var(--font-head);letter-spacing:-.3px}
+html[data-theme="dark"] .ltile{background:var(--on-dark);color:var(--surface-dark)}
+.lname{margin:0;font:700 20px/1.25 var(--font-head);color:var(--ink);letter-spacing:-.3px}
+.lmeta{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.ldesc{margin:0;font-size:14.5px;line-height:1.7;color:var(--body)}
+.ltags{display:flex;flex-wrap:wrap;gap:6px}
+.ltag{display:inline-flex;align-items:center;gap:5px;font:600 12px/1 var(--font-text);color:var(--ink);background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-pill);padding:5px 9px}
+.ltag .dot{width:8px;height:8px}
+.ltag .dot.d2{border-width:1.5px}
+.lprod{margin-top:auto;padding-top:12px;border-top:1px solid var(--hairline);font-size:13px;line-height:1.6;color:var(--muted)}
+.lprod b{color:var(--ink);font-weight:600}
+.lsub{margin:44px 0 14px;font:700 24px/1.3 var(--font-head);color:var(--ink);letter-spacing:-.4px}
+.lins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lin{background:var(--surface-card);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:22px;display:flex;flex-direction:column;gap:10px}
+.lin .no{font:700 13px/1 var(--font-head);color:var(--muted);letter-spacing:1px}
+.lin h4{margin:0;font:700 20px/1.35 var(--font-text);color:var(--ink)}
+.lin p{margin:0;font-size:14.5px;line-height:1.7}
+.ltl{display:flex;gap:0;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:thin}
+.ltl li{list-style:none;flex:0 0 150px;position:relative;padding:22px 14px 0 0}
+.ltl li::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--hairline)}
+.ltl li::after{content:"";position:absolute;left:0;top:1px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.ltl b{display:block;font:700 22px/1.1 var(--font-head);color:var(--ink);letter-spacing:-.4px}
+.ltl span{display:block;margin-top:6px;font-size:13.5px;line-height:1.55;color:var(--body)}
+.ltl{margin:0;padding-left:2px}
+.lask{margin-top:44px;background:var(--surface-dark);color:var(--on-dark);border-radius:var(--r-xl);padding:28px}
+html[data-theme="dark"] .lask{box-shadow:inset 0 0 0 1px var(--hairline)}
+.lask h4{margin:0 0 6px;font:700 22px/1.35 var(--font-head);color:var(--on-dark)}
+.lask > p{margin:0 0 16px;color:var(--on-dark-soft);font-size:15px}
+.lask .pbox{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.lask blockquote{margin:18px 0 0;padding:0;font:700 17px/1.6 var(--font-text);color:var(--on-dark)}
+.lsrc{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.lsrc a{color:var(--ink);font-weight:600}
+
 /* ===== Phrasebook ===== */
 .formula{background:var(--surface-dark);color:var(--on-dark);border-radius:var(--r-xl);padding:32px;position:relative;overflow:hidden;margin-bottom:20px}
 .formula .ring{position:absolute;width:260px;height:260px;border-radius:50%;border:30px solid var(--on-dark);opacity:.05;right:-90px;top:-110px}
@@ -444,7 +507,10 @@ footer{background:var(--surface-soft);margin-top:96px;padding:64px 0 40px;color:
   .term{font-size:15px}
   .ko-desc{font-size:13px}
   .pb-grid{grid-template-columns:1fr}
-  .rgrid,.ytgrid{grid-template-columns:1fr}
+  .rgrid,.ytgrid,.lins{grid-template-columns:1fr}
+  .lgrid{grid-template-columns:1fr}
+  .lmx{padding:16px 12px 12px}
+  .lask{padding:22px}
   .yt-foot{flex-direction:column;align-items:flex-start}
   .formula{padding:22px}
   .dlg{padding:18px 18px 16px}
@@ -492,12 +558,13 @@ footer{background:var(--surface-soft);margin-top:96px;padding:64px 0 40px;color:
       </span>
     </a>
     <nav class="nav-links" aria-label="Categories">
+      <button data-go="resources" data-i18n="cat_resources"></button>
       <button data-go="layout" data-i18n="cat_layout"></button>
       <button data-go="component" data-i18n="cat_component"></button>
       <button data-go="effect" data-i18n="cat_effect"></button>
       <button data-go="foundation" data-i18n="cat_foundation"></button>
+      <button data-go="languages" data-i18n="cat_languages"></button>
       <button data-go="phrase" data-i18n="cat_phrase"></button>
-      <button data-go="resources" data-i18n="cat_resources"></button>
     </nav>
     <div class="controls">
       <div class="lang" role="group" aria-label="Language">
@@ -557,7 +624,38 @@ footer{background:var(--surface-soft);margin-top:96px;padding:64px 0 40px;color:
 </div>
 
 <main class="wrap" id="results">
+  <section class="sec" id="sec-resources">
+    <div class="sec-head">
+      <h2><span class="sw" style="background:var(--brand-mint)"></span><span data-i18n="resTitle"></span> <span class="cnt" id="cnt-resources"></span></h2>
+      <span class="cap">RESOURCES</span>
+    </div>
+    <p class="sec-desc" data-i18n="resDesc"></p>
+    <div class="rg yt-group" id="youtube"></div>
+    <div id="resources"></div>
+  </section>
+
   <div id="sections"></div>
+
+  <section class="sec" id="sec-languages">
+    <div class="sec-head">
+      <h2><span class="sw" style="background:var(--ink)"></span><span data-i18n="langTitle"></span> <span class="cnt" id="cnt-languages"></span></h2>
+      <span class="cap">LANGUAGES</span>
+    </div>
+    <p class="sec-desc" data-i18n="langDesc"></p>
+    <div class="lmx" id="langmap"></div>
+    <div class="lgrid" id="langcards"></div>
+    <h3 class="lsub" data-i18n="insTitle"></h3>
+    <div class="lins" id="langins"></div>
+    <h3 class="lsub" data-i18n="tlTitle"></h3>
+    <ol class="ltl" id="langtl"></ol>
+    <div class="lask">
+      <h4 data-i18n="askTitle"></h4>
+      <p data-i18n="askDesc"></p>
+      <div class="pbox"><code id="ask-ex" data-i18n="askPrompt"></code><button class="copy" data-copy="ask-ex" data-i18n="copy"></button></div>
+      <blockquote data-i18n="askQuote"></blockquote>
+    </div>
+    <p class="lsrc" data-i18n="langSrc"></p>
+  </section>
 
   <section class="sec" id="sec-phrase">
     <div class="sec-head">
@@ -580,15 +678,6 @@ footer{background:var(--surface-soft);margin-top:96px;padding:64px 0 40px;color:
     <div class="pb-grid" id="phrases"></div>
   </section>
 
-  <section class="sec" id="sec-resources">
-    <div class="sec-head">
-      <h2><span class="sw" style="background:var(--brand-mint)"></span><span data-i18n="resTitle"></span> <span class="cnt" id="cnt-resources"></span></h2>
-      <span class="cap">RESOURCES</span>
-    </div>
-    <p class="sec-desc" data-i18n="resDesc"></p>
-    <div class="rg yt-group" id="youtube"></div>
-    <div id="resources"></div>
-  </section>
 
   <div class="empty" id="empty" hidden>
     <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8.5 11h5"/></svg></div>
@@ -613,12 +702,13 @@ footer{background:var(--surface-soft);margin-top:96px;padding:64px 0 40px;color:
       <div>
         <h4>CATEGORIES</h4>
         <ul>
+          <li><button data-go="resources" data-i18n="cat_resources"></button></li>
           <li><button data-go="layout" data-i18n="cat_layout"></button></li>
           <li><button data-go="component" data-i18n="cat_component"></button></li>
           <li><button data-go="effect" data-i18n="cat_effect"></button></li>
           <li><button data-go="foundation" data-i18n="cat_foundation"></button></li>
+          <li><button data-go="languages" data-i18n="cat_languages"></button></li>
           <li><button data-go="phrase" data-i18n="cat_phrase"></button></li>
-          <li><button data-go="resources" data-i18n="cat_resources"></button></li>
           <li><a href="callout-styles.html" data-i18n="calloutLink"></a></li>
         </ul>
       </div>
@@ -658,6 +748,17 @@ const I18N = {
     title: 'Vibe Coding UI Glossary · benedu atelier',
     cat_layout: 'Layout', cat_component: 'Components', cat_effect: 'Effects', cat_foundation: 'Foundations', cat_phrase: 'Phrasebook', cat_resources: 'Resources', all: 'All',
     ytTitle: 'YouTube Channels', ytCta: 'Visit channel', ytEg: 'Featured',
+    cat_languages: 'Languages', stLang: 'Languages',
+    langTitle: 'Programming Language Map',
+    langDesc: 'AI picks the language for you — but which one, and why? 15 languages, the fields they are known for, and the products built with them. Click a field to highlight it.',
+    langAll: 'All fields', lgMain: 'Known for', lgAlso: 'Also used for', lProd: 'Built with it',
+    insTitle: 'Why does each field have “its” language?',
+    tlTitle: 'Moments that changed where languages are used',
+    askTitle: 'When AI picks a language, ask it this',
+    askDesc: 'Where a language is used today is a record of what people have built with it, not a limit on what you can build.',
+    askPrompt: 'Why did you choose that language? Could the language I already use build the same feature? What would change if we used a different language or technology?',
+    askQuote: '“We learn new things to widen how we think, not to narrow it.” — CodingArtisan (코드깎는노인)',
+    langSrc: 'Source: CodingArtisan (코드깎는노인), “<a href="https://www.youtube.com/watch?v=c4O3VuiQD_c" target="_blank" rel="noopener noreferrer">바이브코딩 필수 상식, 내 AI에게는 어떤 프로그래밍 언어가 가장 잘 맞을까?</a>” (in Korean). Years and makers added for reference.',
     h1: 'Vibe Coding<br>UI Glossary',
     lead: 'When a screen is hard to describe in words, one precise term changes what AI builds. Click any term to see what it means and a <b>ready-to-copy prompt</b>.',
     stTerms: 'Terms', stCore: 'Original core', stAdded: 'Added terms', stPhrase: 'Phrases', stRes: 'Resources',
@@ -682,6 +783,17 @@ const I18N = {
     title: 'Vibe Coding UI Glossary · benedu atelier',
     cat_layout: '레이아웃', cat_component: '컴포넌트', cat_effect: '효과', cat_foundation: '디자인 기초', cat_phrase: '표현 사전', cat_resources: '추천 리소스', all: '전체',
     ytTitle: '추천 유튜브 채널', ytCta: '채널 방문', ytEg: '대표 영상',
+    cat_languages: '프로그래밍 언어', stLang: '프로그래밍 언어',
+    langTitle: '프로그래밍 언어 지도',
+    langDesc: 'AI가 대신 골라 주는 언어, 어떤 것이 있고 왜 그 언어일까요? 대표 언어 15가지가 주로 쓰이는 분야와 그 언어로 만든 제품을 한눈에 봅니다. 분야를 누르면 해당 언어가 강조됩니다.',
+    langAll: '전체 분야', lgMain: '대표 분야', lgAlso: '쓸 수 있는 분야', lProd: '이 언어로 만든 것',
+    insTitle: '왜 분야마다 쓰는 언어가 다를까?',
+    tlTitle: '언어의 쓰임새를 바꾼 순간들',
+    askTitle: 'AI가 언어를 골랐다면 이렇게 물어보세요',
+    askDesc: '언어가 지금 쓰이는 곳은 그 언어의 한계가 아니라, 사람들이 그 언어로 무엇을 만들어 왔는지에 대한 기록입니다.',
+    askPrompt: '왜 그 언어를 선택한 거야? 지금 쓰는 언어로도 같은 기능을 만들 수 있지 않아? 다른 언어나 기술을 쓰면 어떤 차이가 있어?',
+    askQuote: '“새로운 것을 배우는 이유는 생각의 범위를 좁히기 위해서가 아니라 넓히기 위해서.” — 코드깎는노인',
+    langSrc: '내용 출처: 코드깎는노인 「<a href="https://www.youtube.com/watch?v=c4O3VuiQD_c" target="_blank" rel="noopener noreferrer">바이브코딩 필수 상식, 내 AI에게는 어떤 프로그래밍 언어가 가장 잘 맞을까?</a>」. 만든 해와 만든 곳은 참고용으로 덧붙였습니다.',
     h1: '바이브 코딩<br>UI 필수 용어 사전',
     lead: '화면을 말로 설명하기 어려울 때, 정확한 용어 하나가 AI의 결과물을 바꿉니다. 용어를 누르면 뜻과 함께 <b>바로 복사해 쓸 수 있는 프롬프트</b>가 나옵니다.',
     stTerms: '전체 용어', stCore: '원본 핵심', stAdded: '추가 용어', stPhrase: '표현 사전', stRes: '추천 리소스',
@@ -1050,6 +1162,11 @@ RES.forEach(r => r.hay = norm([r[1], r[2], r[3], r[4], RES_GROUPS[r[0]].ko, RES_
 
 /* ===== Recommended YouTube channels (Ben’s Pick): [handle, name, url, local avatar in assets/youtube, initial, KO tag, EN tag, KO comment, EN comment, featured video] ===== */
 const YT = [
+  ['@CodingArtisan','코드깎는노인','https://www.youtube.com/@CodingArtisan','assets/youtube/codingartisan.png','코',
+    '바이브코딩 상식 · AI 도구','Vibe-coding essentials · AI tools',
+    '코딩을 쉽게 시작하도록 돕는 채널입니다. 프로그래밍 언어, Git, 코딩 에이전트의 작동 원리 같은 바이브코딩 필수 상식과 최신 AI 도구를 차근차근 풀어 줍니다. 이 용어 사전의 원본 24개 용어와 프로그래밍 언어 지도도 이 채널의 영상에서 출발했습니다.',
+    'Helps people start coding the easy way: vibe-coding essentials such as programming languages, Git and how coding agents work, plus the latest AI tools, explained step by step. This glossary’s original 24 terms and its programming language map both started from this channel’s videos.',
+    '바이브코딩 필수 상식, 내 AI에게는 어떤 프로그래밍 언어가 가장 잘 맞을까?'],
   ['@honjobs','혼잡스','https://www.youtube.com/@honjobs','assets/youtube/honjobs.png','혼',
     'AI 도구 · 바이브코딩 입문','AI tools · Vibe coding basics',
     '클로드·제미나이 같은 AI 도구 사용법을 ‘지도 한 장’으로 정리해 주는 채널입니다. 코딩을 몰라도 판매 사이트를 처음부터 만들어 보는 HTML·CSS 시리즈는 이 용어 사전과 나란히 보기 좋습니다.',
@@ -1075,6 +1192,159 @@ YT.forEach(y => y.hay = norm([y[0], y[1], y[5], y[6], y[7], y[8], y[9], 'youtube
 const catCount = c => TERMS.filter(t => t.cat === c).length;
 const coreN = TERMS.filter(t => t.core).length;
 
+
+/* ===== Programming language map (source: 코드깎는노인 video; years and makers added for reference) ===== */
+const DOMAINS = [
+  ['front','웹 화면','Web front-end'], ['server','웹 서버','Web back-end'], ['mobile','모바일 앱','Mobile apps'],
+  ['desktop','데스크탑 앱','Desktop apps'], ['game','게임','Games'], ['system','시스템·기기','Systems & devices'],
+  ['data','데이터·AI·자동화','Data, AI & automation'], ['cloud','클라우드·인프라','Cloud & infra']
+];
+/* dom: 1 = known for, 2 = also used for. prod items: 'Name' or ['KO','EN'] */
+const LANGS = [
+  {id:'scala', name:'Scala', tile:'Sc', year:2004, by:['EPFL (마틴 오더스키)','EPFL (Martin Odersky)'], dom:{data:1},
+   ko:'대용량 데이터를 여러 컴퓨터에 나눠 동시에 처리하는 Apache Spark가 주로 Scala로 만들어졌습니다. Spark가 빅데이터 분야에서 성공하자 Scala도 그 분야의 언어로 알려졌습니다. Java처럼 JVM 위에서 실행됩니다.',
+   en:'Apache Spark — which splits huge datasets across many computers — is written mainly in Scala. As Spark won big data, Scala became known there too. Like Java, it runs on the JVM.',
+   prod:['Apache Spark','JVM']},
+  {id:'c', name:'C', tile:'C', year:1972, by:['벨 연구소 (데니스 리치)','Bell Labs (Dennis Ritchie)'], dom:{system:1},
+   ko:'1973년 Unix의 핵심이 C로 다시 쓰이면서 운영체제의 언어가 됐습니다. 메모리를 직접 확보(malloc)·해제(free)해 빠르고 가볍지만, 실수하면 프로그램이 멈추거나 보안 문제가 생깁니다.',
+   en:'When Unix’s core was rewritten in C in 1973, it became the language of operating systems. You allocate (malloc) and free memory yourself — fast and light, but mistakes crash programs or open security holes.',
+   prod:[['Linux 커널','Linux kernel'],'CPython','SQLite',['전자 기기','Electronic devices']]},
+  {id:'rust', name:'Rust', tile:'Rs', year:2015, by:['Mozilla에서 시작','Started at Mozilla'], dom:{system:1,cloud:1,front:2},
+   ko:'C의 메모리 실수를 “소유권” 규칙으로 막아, 문제를 실행 전 컴파일 단계에서 잡아냅니다. 2022년 말부터 Linux 커널에도 쓰이고, WebAssembly로 바꿔 브라우저에서 무거운 계산을 맡기도 합니다.',
+   en:'Its “ownership” rules stop C-style memory mistakes at compile time, before the program runs. Allowed in the Linux kernel since late 2022, and compiled to WebAssembly for heavy work in the browser.',
+   prod:[['Linux 커널 (2022~)','Linux kernel (2022–)'],['네트워크 서비스','Network services'],['터미널 도구','Terminal tools'],'WebAssembly']},
+  {id:'go', name:'Go', tile:'Go', year:2009, by:['Google','Google'], dom:{server:1,cloud:1},
+   ko:'구글이 만든 서버·네트워크용 언어입니다. 프로그램을 실행 환경째 묶는 Docker와, 그 묶음을 여러 서버에서 실행·관리하는 Kubernetes가 Go로 만들어졌습니다.',
+   en:'Google’s language for servers and networking. Docker, which packages a program with its environment, and Kubernetes, which runs those packages across many servers, are both written in Go.',
+   prod:['Docker','Kubernetes',['웹 서버','Web servers']]},
+  {id:'js', name:'JavaScript', tile:'JS', year:1995, by:['Netscape','Netscape'], dom:{front:1,server:1,desktop:2,game:2,data:2},
+   ko:'웹 페이지의 “동작” 담당입니다. HTML은 구조, CSS는 디자인, JavaScript는 버튼을 눌렀을 때의 반응을 만듭니다. Node.js 덕분에 서버·자동화·데스크탑 앱까지 쓰임새가 넓어졌습니다.',
+   en:'The “behavior” of a web page: HTML is structure, CSS is design, JavaScript is what happens when you click. Node.js widened it to servers, automation and desktop apps.',
+   prod:['React','Node.js',['웹사이트의 동작','Website interactions']]},
+  {id:'ts', name:'TypeScript', tile:'TS', year:2012, by:['Microsoft','Microsoft'], dom:{front:1,server:2},
+   ko:'JavaScript에 “타입”을 더한 언어입니다. 가격 자리에 숫자 대신 글자를 넣는 실수를 미리 잡아 줍니다. AI가 만든 프로젝트의 .ts·.tsx 파일이 이것이고, 실행 전에 JavaScript로 바뀝니다.',
+   en:'JavaScript plus “types”: it catches mistakes like putting text where a price number belongs. The .ts/.tsx files in AI-built projects are TypeScript, converted to JavaScript before running.',
+   prod:['.ts / .tsx',['GitHub 2025 보고서 사용 1위','#1 in GitHub’s 2025 report']]},
+  {id:'java', name:'Java', tile:'Jv', year:1995, by:['Sun Microsystems','Sun Microsystems'], dom:{server:1,mobile:2},
+   ko:'코드를 바이트코드로 바꿔 JVM 위에서 실행하므로, 운영체제가 달라도 같은 프로그램이 돌아갑니다. 기업 서버(Spring)와 업무 시스템, 그리고 예전 Android 앱의 대표 언어입니다. 이름과 달리 JavaScript와는 별개 언어입니다.',
+   en:'Code becomes bytecode that runs on the JVM, so one program runs on different operating systems. The classic language of enterprise servers (Spring) and, for years, Android apps. Despite the name, unrelated to JavaScript.',
+   prod:['Spring','JVM',['기업 업무 시스템','Enterprise systems']]},
+  {id:'kotlin', name:'Kotlin', tile:'Kt', year:2011, by:['JetBrains','JetBrains'], dom:{mobile:1},
+   ko:'Java 코드와 함께 쓸 수 있는 언어입니다. 2019년 구글이 Android 개발을 Kotlin 중심으로 지원하겠다고 발표하면서 Android 앱의 대표 언어가 됐습니다. 화면은 Jetpack Compose로 만듭니다.',
+   en:'Works alongside existing Java code. When Google announced Kotlin-first Android development in 2019, it became the Android language. Screens are built with Jetpack Compose.',
+   prod:['Android','Jetpack Compose']},
+  {id:'swift', name:'Swift', tile:'Sw', year:2014, by:['Apple','Apple'], dom:{mobile:1,desktop:2,server:2,system:2},
+   ko:'애플이 2014년에 공개한 언어로 iPhone·iPad·Mac·Apple Watch 앱을 만듭니다. 화면은 SwiftUI로 만들고, 2024년 애플은 Swift 앱이 100만 개에 가까워졌다고 발표했습니다.',
+   en:'Apple released it in 2014 for iPhone, iPad, Mac and Apple Watch apps. Screens are built with SwiftUI; in 2024 Apple said nearly a million apps used Swift.',
+   prod:['iPhone · iPad · Mac','SwiftUI']},
+  {id:'dart', name:'Dart', tile:'Dt', year:2011, by:['Google','Google'], dom:{mobile:1,front:2,desktop:2},
+   ko:'Flutter로 코드 하나를 써서 Android와 iPhone 앱을 함께 만듭니다. Flutter는 2018년 정식 버전이 나왔고, Google Pay와 BMW 차량 관리 앱이 Flutter로 만들어졌습니다.',
+   en:'With Flutter, one codebase builds both Android and iPhone apps. Flutter 1.0 shipped in 2018; Google Pay and BMW’s car app are built with it.',
+   prod:['Flutter','Google Pay',['BMW 차량 관리 앱','BMW car app']]},
+  {id:'php', name:'PHP', tile:'PHP', year:1995, by:['라스무스 러도프','Rasmus Lerdorf'], dom:{server:1},
+   ko:'접속할 때 서버에서 실행돼 오늘 날짜, 게시판 글, 로그인 정보를 넣은 페이지를 만들어 보냅니다. 홈페이지 도구 WordPress가 주로 PHP라서 지금도 널리 쓰입니다.',
+   en:'Runs on the server at each visit, building the page with today’s date, board posts or login data. WordPress is mostly PHP, which keeps it widely used.',
+   prod:['WordPress',['게시판 · 로그인','Boards & logins']]},
+  {id:'ruby', name:'Ruby', tile:'Rb', year:1995, by:['마츠모토 유키히로','Yukihiro Matsumoto'], dom:{server:1},
+   ko:'사람이 읽기 쉬운 코드가 목표입니다(3.times는 “세 번”). Ruby on Rails 프레임워크로 웹 개발에서 유명해졌고, GitHub와 Shopify가 Rails로 만들어졌습니다.',
+   en:'Built to read like plain words (3.times means “three times”). Ruby on Rails made it a web language; GitHub and Shopify are built on Rails.',
+   prod:['Ruby on Rails','GitHub','Shopify']},
+  {id:'cs', name:'C#', tile:'C#', year:2000, by:['Microsoft','Microsoft'], dom:{game:1,server:2,desktop:2},
+   ko:'게임 엔진 Unity의 주 언어라서 게임 개발로 유명해졌습니다. 캐릭터를 움직이는 동작을 C#으로 씁니다. 서버와 Windows 프로그램도 만들 수 있습니다.',
+   en:'Famous in games because it is Unity’s main language — character movement is written in C#. It also builds servers and Windows apps.',
+   prod:['Unity',['Windows 프로그램','Windows apps']]},
+  {id:'cpp', name:'C++', tile:'C++', year:1985, by:['벨 연구소 (비야네 스트롭스트룹)','Bell Labs (Bjarne Stroustrup)'], dom:{game:1,system:1,desktop:1,front:2},
+   ko:'C를 바탕으로 만든 언어입니다(++는 C에서 “1 증가”). 계산과 메모리를 세밀하게 다뤄 고성능 소프트웨어에 쓰입니다. Unreal Engine과 Chrome(Chromium)의 핵심이 C++입니다.',
+   en:'Built on C (“++” means “add one” in C). It controls computation and memory finely, so high-performance software uses it — the core of Unreal Engine and Chrome (Chromium).',
+   prod:['Unreal Engine','Chrome (Chromium)',['고성능 프로그램','High-performance software']]},
+  {id:'python', name:'Python', tile:'Py', year:1991, by:['귀도 반 로섬','Guido van Rossum'], dom:{data:1,server:2},
+   ko:'간결하고 읽기 쉬워 입문용으로 많이 추천됩니다. 데이터 분석(pandas), AI(PyTorch·TensorFlow), 업무 자동화와 크롤링의 대표 언어이고 Django로 웹 서비스도 만듭니다. AI 도구 안쪽의 무거운 계산은 C·C++이 맡습니다.',
+   en:'Short, readable and beginner-friendly. The go-to for data analysis (pandas), AI (PyTorch, TensorFlow), automation and crawling, and web services with Django. The heavy math inside AI tools runs in C/C++.',
+   prod:['pandas','PyTorch','TensorFlow','Django',['크롤링 · 자동화','Crawling & automation']]}
+];
+const INSIGHTS = [
+  ['도구가 언어를 유명하게 만든다','Tools make languages famous',
+   'Apache Spark가 성공하자 Scala가, Unity가 퍼지자 C#이, Ruby on Rails로 만든 GitHub·Shopify가 성공하자 Ruby가 그 분야의 언어로 알려졌습니다. WordPress는 PHP의 쓰임새를 오래 지켜 줍니다.',
+   'Apache Spark’s success made Scala known in big data; Unity spread C# through games; GitHub and Shopify, built on Ruby on Rails, made Ruby a web language. WordPress keeps PHP in use.',
+   ['Spark → Scala','Unity → C#','Rails → Ruby','WordPress → PHP','Flutter → Dart']],
+  ['플랫폼 회사의 선택이 정한다','Platform owners decide',
+   '1995년 Netscape가 브라우저에 JavaScript를 넣었고, 2014년 애플은 Swift를 공개했고, 2019년 구글은 Android를 Kotlin 중심으로 지원하겠다고 발표했습니다. 언어의 능력만큼 누가 지원하느냐가 쓰임새를 정합니다.',
+   'Netscape put JavaScript in its browser in 1995, Apple released Swift in 2014, and Google announced Kotlin-first Android in 2019. Who backs a language shapes its use as much as what it can do.',
+   ['Netscape → JavaScript','Apple → Swift','Google → Kotlin']],
+  ['실행 환경이 바뀌면 쓰임새도 바뀐다','New runtimes, new uses',
+   'Node.js(2009)로 JavaScript가 브라우저 밖 서버·자동화로 나갔고, WebAssembly로 C·C++·Rust가 브라우저 안으로 들어왔습니다. 공 수천 개가 부딪히는 물리 계산처럼 무거운 부분은 Rust로 만들어 브라우저에서 돌리기도 합니다.',
+   'Node.js (2009) took JavaScript out of the browser to servers and automation; WebAssembly brought C, C++ and Rust into it. Heavy parts, like thousands of colliding balls in a physics simulation, can run in Rust inside the page.',
+   ['Node.js','WebAssembly']],
+  ['능력은 같고, 생태계가 다르다','Same power, different ecosystems',
+   '튜링 완전성: 시간과 메모리만 충분하면 15개 언어 모두 같은 계산을 할 수 있습니다. 차이를 만드는 것은 도구·자료·개발자가 모인 생태계와, 먼저 난 길로 계속 다니게 되는 경로 의존성입니다. 과학 논문이 영어로 많이 쓰이는 것과 비슷합니다.',
+   'Turing completeness: with enough time and memory, all 15 languages can compute the same things. The difference is the ecosystem of tools, docs and developers, and path dependence: people keep walking the road others paved, much as science papers are mostly in English.',
+   [['튜링 완전성','Turing completeness'],['생태계','Ecosystem'],['경로 의존성','Path dependence']]]
+];
+const TIMELINE = [
+  [1972,'C 탄생 (벨 연구소)','C is born at Bell Labs'],
+  [1973,'Unix 핵심을 C로 다시 작성','Unix core rewritten in C'],
+  [1995,'Netscape 브라우저에 JavaScript','JavaScript ships in Netscape'],
+  [2009,'Node.js — JavaScript가 브라우저 밖으로','Node.js takes JavaScript outside the browser'],
+  [2011,'구글, Dart 공개','Google releases Dart'],
+  [2014,'애플, Swift 공개','Apple releases Swift'],
+  [2018,'Flutter 정식 버전','Flutter 1.0'],
+  [2019,'Android, Kotlin 중심으로','Android goes Kotlin-first'],
+  [2022,'Linux 커널에 Rust','Rust enters the Linux kernel'],
+  [2025,'GitHub 사용 언어 1위 TypeScript','TypeScript tops GitHub']
+];
+const L2 = x => Array.isArray(x) ? (LANG === 'ko' ? x[0] : x[1]) : x;
+const KNAMES = {scala:'스칼라', c:'씨 C언어', rust:'러스트', go:'고 고랭', js:'자바스크립트 자스', ts:'타입스크립트', java:'자바', kotlin:'코틀린',
+  swift:'스위프트', dart:'다트 플러터', php:'피에이치피', ruby:'루비', cs:'씨샵 C샵', cpp:'씨쁠쁠 C++', python:'파이썬'};
+LANGS.forEach(l => l.hay = norm([l.name, KNAMES[l.id], l.tile, l.by[0], l.by[1], l.ko, l.en, String(l.year),
+  ...l.prod.flat(), ...Object.keys(l.dom).flatMap(k => DOMAINS.find(d => d[0] === k).slice(1)), '프로그래밍 언어 programming language'].join(' ')));
+let langDom = 'all';
+function renderLangs() {
+  const dn = d => LANG === 'ko' ? d[1] : d[2];
+  const dot = v => v === 1 ? `<i class="dot d1" title="${I('lgMain')}"></i>` : v === 2 ? `<i class="dot d2" title="${I('lgAlso')}"></i>` : '';
+  $('#langmap').innerHTML = `
+    <div class="ldoms" role="group" aria-label="Fields">${[['all'], ...DOMAINS].map(d =>
+      `<button class="ldom" data-dom="${d[0]}" aria-pressed="${langDom === d[0]}">${d[0] === 'all' ? I('langAll') : dn(d)}</button>`).join('')}</div>
+    <div class="lscroll"><table class="ltab">
+      <thead><tr><th></th>${DOMAINS.map(d => `<th data-dom="${d[0]}">${dn(d)}</th>`).join('')}</tr></thead>
+      <tbody>${LANGS.map(l => `<tr><th scope="row"><button class="lrow" data-lang-go="${l.id}">${esc(l.name)}</button></th>${
+        DOMAINS.map(d => `<td data-dom="${d[0]}">${dot(l.dom[d[0]])}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+    <div class="llegend"><span><i class="dot d1"></i>${I('lgMain')}</span><span><i class="dot d2"></i>${I('lgAlso')}</span></div>`;
+  $('#langcards').innerHTML = LANGS.map(l => `
+    <article class="lcard" id="lang-${l.id}" data-id="${l.id}" data-hay="${esc(l.hay)}">
+      <div class="lc-top"><span class="ltile">${esc(l.tile)}</span><div><h3 class="lname">${esc(l.name)}</h3><span class="lmeta">${l.year} · ${esc(L2(l.by))}</span></div></div>
+      <p class="ldesc">${esc(LANG === 'ko' ? l.ko : l.en)}</p>
+      <div class="ltags">${DOMAINS.filter(d => l.dom[d[0]]).sort((a, b) => l.dom[a[0]] - l.dom[b[0]]).map(d =>
+        `<span class="ltag">${dot(l.dom[d[0]])}${dn(d)}</span>`).join('')}</div>
+      <div class="lprod"><b>${I('lProd')}</b> · ${l.prod.map(x => esc(L2(x))).join(' · ')}</div>
+    </article>`).join('');
+  $('#langins').innerHTML = INSIGHTS.map((n, i) => `
+    <div class="lin"><span class="no">0${i + 1}</span><h4>${esc(LANG === 'ko' ? n[0] : n[1])}</h4>
+      <p>${esc(LANG === 'ko' ? n[2] : n[3])}</p>
+      <div class="chips">${n[4].map(c => `<span class="chip">${esc(L2(c))}</span>`).join('')}</div></div>`).join('');
+  $('#langtl').innerHTML = TIMELINE.map(t => `<li><b>${t[0]}</b><span>${esc(LANG === 'ko' ? t[1] : t[2])}</span></li>`).join('');
+  applyLangDom();
+}
+function applyLangDom() {
+  $$('.ldom').forEach(b => b.setAttribute('aria-pressed', b.dataset.dom === langDom));
+  $$('.ltab [data-dom]').forEach(c => c.classList.toggle('on', c.dataset.dom === langDom));
+  $$('.lcard').forEach(c => { const l = LANGS.find(x => x.id === c.dataset.id); c.classList.toggle('dim', langDom !== 'all' && !l.dom[langDom]); });
+  // on narrow screens, slide the matrix so the chosen column is in view
+  const sc = $('.lscroll'), th = $(`.ltab thead th[data-dom="${langDom}"]`);
+  if (sc && th) sc.scrollTo({ left: Math.max(0, th.offsetLeft - sc.clientWidth / 2 + th.offsetWidth / 2), behavior: 'smooth' });
+}
+document.addEventListener('click', e => {
+  const d = e.target.closest('[data-dom]');
+  if (d && d.classList.contains('ldom')) { langDom = d.dataset.dom; applyLangDom(); return; }
+  const g = e.target.closest('[data-lang-go]');
+  if (g) {
+    const c = $('#lang-' + g.dataset.langGo); if (!c) return;
+    c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+    setTimeout(() => c.classList.remove('flash'), 1600);
+  }
+});
+
 /* ===== Render (re-run on language change) ===== */
 function render() {
   document.documentElement.lang = LANG;
@@ -1084,13 +1354,13 @@ function render() {
   $('#q').placeholder = I('searchPh');
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
 
-  $('#stats').innerHTML = [[TERMS.length, I('stTerms')], [coreN, I('stCore')], [TERMS.length - coreN, I('stAdded')], [PHRASES.length, I('stPhrase')], [RES.length + YT.length, I('stRes')]]
+  $('#stats').innerHTML = [[TERMS.length, I('stTerms')], [coreN, I('stCore')], [TERMS.length - coreN, I('stAdded')], [LANGS.length, I('stLang')], [PHRASES.length, I('stPhrase')], [RES.length + YT.length, I('stRes')]]
     .map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
 
   $('#cats').innerHTML = Object.entries(CATS).map(([k, c]) =>
     `<button class="fcard fc-${k}" data-go="${k}"><span class="cap">${c.en}</span><span class="ttl">${catName(k)}</span><span class="dsc">${c.desc[LANG]}</span><span class="num">${catCount(k)}<small>${I('unit')}</small></span></button>`).join('');
 
-  $('#tabs').innerHTML = [['all', I('all'), TERMS.length], ...Object.keys(CATS).map(k => [k, catName(k), catCount(k)]), ['phrase', catName('phrase'), PHRASES.length], ['resources', catName('resources'), RES.length + YT.length]]
+  $('#tabs').innerHTML = [['all', I('all'), TERMS.length], ['resources', catName('resources'), RES.length + YT.length], ...Object.keys(CATS).map(k => [k, catName(k), catCount(k)]), ['languages', catName('languages'), LANGS.length], ['phrase', catName('phrase'), PHRASES.length]]
     .map(([k, l, n]) => `<button class="tab" role="tab" data-cat="${k}" aria-selected="${k === state.cat}">${l}<span class="n">${n}</span></button>`).join('');
 
   $('#sections').innerHTML = Object.entries(CATS).map(([k, c]) => `
@@ -1159,6 +1429,7 @@ function render() {
     </div>`;
   }).join('');
 
+  renderLangs();
   apply();
   if (dlg.open && cur) openTerm(cur);
 }
@@ -1190,8 +1461,9 @@ function apply() {
   };
   const pn = extra('.pb', 'phrase', PHRASES.length);
   const rn = extra('.res, .yt', 'resources', RES.length + YT.length);
+  const ln = extra('.lcard', 'languages', LANGS.length);
   $$('.rg').forEach(g => g.hidden = !g.querySelector('.res:not([hidden]), .yt:not([hidden])'));
-  $('#empty').hidden = total + pn + rn > 0;
+  $('#empty').hidden = total + pn + rn + ln > 0;
 }
 function setCat(cat) {
   state.cat = cat;
