@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/benedu_atelier_symbol.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
 /* apply saved language / theme before first paint (defaults: EN, Light) */
@@ -46,6 +46,12 @@
   --r-xs:6px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:9999px;
   --ease-out:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
   --nav-h:72px;
+}
+/* EN mode: every font is Google Sans (Hangul in EN mode falls back to A2Z) */
+html[lang="en"]{
+  --font-head:"Google Sans","A2Z web","Pretendard Variable",Pretendard,sans-serif;
+  --font-text:"Google Sans","A2Z web","Pretendard Variable",Pretendard,sans-serif;
+  --font-mono:"Google Sans","A2Z web","Pretendard Variable",Pretendard,sans-serif;
 }
 html[data-theme="dark"]{
   color-scheme:dark;
