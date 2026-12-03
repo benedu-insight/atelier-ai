@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/logo/benedu_atelier_symbol.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>
 /* apply saved language / theme before first paint (defaults: EN, Light) */
@@ -20,7 +20,7 @@
 })();
 </script>
 <style>
-/* ===== Fonts (benedu atelier: KIMM Bold headlines · A2Z text · JetBrains Mono prompts) ===== */
+/* ===== Fonts (benedu atelier: KIMM Bold headlines · A2Z text · Google Sans for English in boxes and in EN mode) ===== */
 @font-face{font-family:"KIMM web";font-weight:700;font-display:swap;src:local("KIMM_Bold"),local("한국기계연구원_Bold"),url("assets/fonts/kimm-bold.woff2") format("woff2")}
 @font-face{font-family:"A2Z web";font-weight:400;font-display:swap;src:local("에이투지체 4 Regular"),local("에이투지체-4Regular"),url("assets/fonts/a2z-4.woff2") format("woff2")}
 @font-face{font-family:"A2Z web";font-weight:600;font-display:swap;src:local("A2Z 6 SemiBold"),local("에이투지체-6SemiBold"),url("assets/fonts/a2z-6.woff2") format("woff2")}
@@ -42,7 +42,7 @@
   --font-head:"KIMM web","A2Z web","Pretendard Variable",Pretendard,sans-serif;
   --font-text:"A2Z web","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;
   --font-en:var(--font-text); --font-ko:var(--font-text);
-  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --font-mono:"Google Sans","A2Z web","Pretendard Variable",Pretendard,sans-serif;  /* prompt · code boxes: Google Sans in both languages */
   --r-xs:6px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:9999px;
   --ease-out:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
   --nav-h:72px;
@@ -782,7 +782,7 @@ T('breakpoint','foundation',0,'Breakpoint','레이아웃이 바뀌는 폭','반�
 T('mobilefirst','foundation',0,'Mobile-first','모바일부터 설계','가장 좁은 모바일 화면을 먼저 설계하고, 화면이 넓어질 때 요소를 추가·확장하는 방식. 핵심 내용에 집중하게 된다.','모바일 사용자가 많은 서비스, 처음 설계할 때','Mobile-first로 만들어줘. 기본 스타일은 375px 기준 1열, min-width 미디어 쿼리로 넓은 화면에서 열을 늘려줘.','모바일 퍼스트, 모바일 우선','responsive breakpoint');
 T('whitespace','foundation',0,'Whitespace','여백 (Padding · Margin)','요소 안팎의 빈 공간. Padding은 상자 안쪽 여백, Margin은 상자 바깥 여백, Gap은 요소 사이 간격. 여백이 넉넉할수록 고급스럽고 읽기 쉽다.','“답답해 보여”, “빽빽해” 피드백을 고칠 때','전체적으로 답답해. 섹션 사이 여백 96px, 카드 안쪽 padding 32px, 카드 사이 gap 24px로 늘려줘.','여백, 화이트스페이스, Padding, Margin, Gap, Spacing','container hierarchy token');
 T('hierarchy','foundation',0,'Visual Hierarchy','시각적 위계','크기·굵기·색·위치로 무엇을 먼저 보고 무엇을 나중에 볼지 순서를 만드는 것. 제목 > 부제 > 본문 > 캡션 순으로 차이가 분명해야 한다.','“밋밋해”, “뭐가 중요한지 모르겠어” 피드백','Visual Hierarchy를 강화해줘. 제목 56px 굵게, 부제 20px 회색, 본문 16px. 가장 중요한 숫자 하나만 코랄색으로 강조.','시각적 위계, 정보 위계, 강약','typescale cta contrast');
-T('typescale','foundation',0,'Typography Scale','글자 크기 체계','제목·본문·캡션 등에 쓸 글자 크기를 정해둔 단계표(예: 60/46/34/22/16/14px). 행간(line-height)과 자간(letter-spacing)도 함께 정한다.','글자 크기가 들쭉날쭉할 때, 폰트 지정','Typography Scale을 정리해줘. 헤드라인은 한국기계연구원 Bold, 본문은 에이투지체, 따라 칠 프롬프트는 JetBrains Mono. 본문 16px, 행간 1.65.','타이포그래피, 타입 스케일, 폰트 위계, 행간, 자간','hierarchy token i18n');
+T('typescale','foundation',0,'Typography Scale','글자 크기 체계','제목·본문·캡션 등에 쓸 글자 크기를 정해둔 단계표(예: 60/46/34/22/16/14px). 행간(line-height)과 자간(letter-spacing)도 함께 정한다.','글자 크기가 들쭉날쭉할 때, 폰트 지정','Typography Scale을 정리해줘. 헤드라인은 한국기계연구원 Bold, 본문은 에이투지체, 프롬프트 상자의 영문·숫자는 Google Sans. 본문 16px, 행간 1.65.','타이포그래피, 타입 스케일, 폰트 위계, 행간, 자간','hierarchy token i18n');
 T('radius','foundation',0,'Border Radius','모서리 둥글기','요소 모서리의 둥근 정도. 0이면 각지고 단단한 느낌, 12~24px이면 친근한 느낌, 완전히 둥근 알약형(pill)은 버튼·배지에 어울린다.','전체 톤 조절, 일관성 맞추기','Border Radius를 통일해줘. 버튼·입력칸 12px, 카드 16px, 큰 강조 카드 24px, 배지는 완전히 둥글게(9999px).','라운드, 모서리, border-radius, Pill','token button card');
 T('elevation','foundation',0,'Elevation (Shadow)','그림자로 띄우기','그림자의 크기·흐림으로 요소가 바닥에서 얼마나 떠 있는지 표현하는 단계. 높을수록 위에 있는 요소다(모달 > 드롭다운 > 카드).','카드, 모달, 떠 있는 버튼','Elevation을 3단계로 정리해줘. 카드는 그림자 없이 테두리만, hover는 0 12px 32px rgba(0,0,0,.08), 모달은 0 24px 64px rgba(0,0,0,.18).','그림자, Drop shadow, 엘리베이션, 깊이','hover modal neumorphism');
 T('contrast','foundation',0,'Contrast & A11y','명도 대비·접근성','글자와 배경의 밝기 차이. 본문은 최소 4.5:1(WCAG AA)이 필요하다. 접근성(Accessibility, a11y)은 시력·환경과 무관하게 누구나 쓸 수 있게 만드는 것.','회색 글씨가 안 보일 때, 공공·기업 교육 사이트','모든 텍스트가 WCAG AA 대비(4.5:1)를 만족하도록 색을 조정해줘. 키보드 Focus 표시도 넣고, 이미지에는 alt 텍스트를 달아줘.','명도 대비, 접근성, a11y, WCAG','hierarchy states darkmode');
@@ -858,7 +858,7 @@ const EN = {
   mobilefirst:['Design for mobile first','Design the narrowest mobile screen first, then add and expand as the screen grows. Forces focus on what matters.','Mobile-heavy services, starting a new design','Build it mobile-first: base styles are 1 column at 375px; add columns for wider screens with min-width media queries.','Mobile first, Progressive enhancement'],
   whitespace:['Space (padding · margin)','Empty space inside and around elements. Padding is inside a box, margin is outside, gap is between items. Generous space reads as premium and is easier to read.','Fixing “it feels cramped” feedback','It feels cramped. Increase section spacing to 96px, card padding to 32px, and the gap between cards to 24px.','Spacing, Padding, Margin, Gap, Negative space'],
   hierarchy:['Visual order of importance','Using size, weight, color and position to decide what is seen first and what later. Title > subtitle > body > caption must be clearly distinct.','Fixing “it looks flat” or “I can’t tell what matters” feedback','Strengthen the visual hierarchy: title 56px bold, subtitle 20px gray, body 16px. Highlight only the single most important number in coral.','Information hierarchy, Emphasis'],
-  typescale:['Font size system','A defined set of sizes for titles, body and captions (e.g. 60/46/34/22/16/14px), together with line-height and letter-spacing.','When font sizes are inconsistent, choosing fonts','Define a typography scale: KIMM Bold for headlines, A2Z for body text, JetBrains Mono for prompts learners copy. Body 16px, line-height 1.65.','Type scale, Typography, Line height, Letter spacing'],
+  typescale:['Font size system','A defined set of sizes for titles, body and captions (e.g. 60/46/34/22/16/14px), together with line-height and letter-spacing.','When font sizes are inconsistent, choosing fonts','Define a typography scale: KIMM Bold for headlines, A2Z for body text, Google Sans for English inside prompt boxes. Body 16px, line-height 1.65.','Type scale, Typography, Line height, Letter spacing'],
   radius:['Corner roundness','How rounded the corners are. 0 feels sharp and firm, 12–24px feels friendly, a full pill suits buttons and badges.','Adjusting overall tone, keeping consistency','Unify border radius: buttons and inputs 12px, cards 16px, large highlight cards 24px, badges fully rounded (9999px).','Rounded corners, border-radius, Pill'],
   elevation:['Lift with shadows','Levels of how far an element floats above the surface, expressed by shadow size and blur. Higher means on top (modal > dropdown > card).','Cards, modals, floating buttons','Define 3 elevation levels: cards with no shadow but a border, hover 0 12px 32px rgba(0,0,0,.08), modals 0 24px 64px rgba(0,0,0,.18).','Drop shadow, Shadow, Depth, z-depth'],
   contrast:['Contrast and accessibility','The brightness difference between text and background — body text needs at least 4.5:1 (WCAG AA). Accessibility (a11y) means anyone can use it regardless of vision or situation.','When gray text is hard to read, public and corporate training sites','Adjust colors so all text meets WCAG AA contrast (4.5:1). Add visible keyboard focus states and alt text on images.','Accessibility, a11y, WCAG, Color contrast'],
@@ -919,7 +919,7 @@ const RES = [
   ['icons','Lucide','https://lucide.dev/','깔끔한 선형 아이콘. shadcn/ui의 기본 아이콘','Clean outline icons — the shadcn/ui default',0,'L'],
   ['icons','Phosphor Icons','https://phosphoricons.com/','6가지 굵기 스타일을 가진 유연한 아이콘 패밀리','A flexible icon family in six weights',0,'Ph'],
   ['icons','Heroicons','https://heroicons.com/','Tailwind CSS 팀이 만든 SVG 아이콘','SVG icons by the makers of Tailwind CSS',0,'H'],
-  ['fonts','Google Fonts','https://fonts.google.com/','무료 웹폰트의 표준. JetBrains Mono도 여기에','The standard for free web fonts — JetBrains Mono lives here',1,'Aa'],
+  ['fonts','Google Fonts','https://fonts.google.com/','무료 웹폰트의 표준. Google Sans도 여기에','The standard for free web fonts — Google Sans lives here',1,'Aa'],
   ['fonts','눈누 noonnu','https://noonnu.cc/en','상업용 무료 한글 폰트 모음','Korean fonts that are free for commercial use',1,'눈'],
   ['fonts','Fontshare','https://www.fontshare.com/','고품질 무료 폰트 (Indian Type Foundry 운영)','High-quality free fonts from Indian Type Foundry',0,'F'],
   ['color','Coolors','https://coolors.co/','스페이스바로 빠르게 만드는 컬러 팔레트 생성기','Fast color palette generator — hit space for a new palette',0,'C'],
