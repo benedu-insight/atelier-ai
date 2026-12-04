@@ -222,6 +222,21 @@ body.is-member .card.locked::after{display:none}
 @keyframes float{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
 @keyframes blink{0%{opacity:1}50%{opacity:.2}}
 
+/* ---------- recommended resources ---------- */
+.resources{padding:48px 0 24px}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px;margin-top:30px;padding:26px 28px;border-radius:20px;
+  background:var(--stage-3);border:1px solid var(--line-dark);transition:transform .35s var(--ease),border-color .2s,box-shadow .35s var(--ease)}
+.res:hover{transform:translateY(-4px);border-color:var(--ring);box-shadow:var(--card-shadow)}
+.res-art{width:132px;height:99px;border-radius:14px;background:var(--mint);color:var(--ink);display:grid;place-items:center;padding:10px}
+.res-art svg{width:100%;height:auto}
+.res-body{display:grid;gap:6px;min-width:0}
+.res-k{font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ring)}
+.res-h{font-family:var(--head);font-size:26px;font-weight:700;letter-spacing:-.5px;line-height:1.25}
+html.lang-en .res-h{font-family:var(--latin)}
+.res-d{font-size:15px;color:var(--on-dark-soft);max-width:60em}
+.res-go{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r-md);border:2px solid var(--on-dark);font-weight:700;font-size:14px;white-space:nowrap}
+.res:hover .res-go{background:var(--on-dark);color:var(--stage)}
+
 /* ---------- cream roadmap band ---------- */
 .band{background:var(--band);color:var(--ink);padding:96px 0;border-radius:32px 32px 0 0;margin-top:56px}
 .eyebrow-dark{font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
@@ -310,6 +325,9 @@ footer a:hover{color:var(--ink);text-decoration:underline}
   .code-input{flex:none}
   .track-head h2{font-size:28px}
   .track-head .d{font-size:16px;min-width:0;flex-basis:100%}
+  .res{grid-template-columns:1fr;gap:16px;padding:20px}
+  .res-art{width:100%;height:auto;max-width:200px}
+  .res-go{justify-self:start}
   .arrows{display:none}
   .card{flex-basis:216px;height:392px}
   .art svg{max-width:164px}
@@ -350,6 +368,7 @@ footer a:hover{color:var(--ink);text-decoration:underline}
     </a>
     <div class="nav-links">
       <a href="#lectures"><span class="t-ko">강의</span><span class="t-en">Lectures</span></a>
+      <a href="#resources"><span class="t-ko">리소스</span><span class="t-en">Resources</span></a>
       <a href="#roadmap"><span class="t-ko">로드맵</span><span class="t-en">Roadmap</span></a>
       <a href="#membership"><span class="t-ko">멤버십</span><span class="t-en">Membership</span></a>
       <a href="../"><span class="t-ko">과정 소개</span><span class="t-en">About the course</span></a>
@@ -459,6 +478,32 @@ footer a:hover{color:var(--ink);text-decoration:underline}
       </div>
       <div class="rail" data-track="2"></div>
       <div class="dots"></div>
+    </div>
+  </section>
+
+  <section class="resources" id="resources" aria-labelledby="res-title">
+    <div class="wrap">
+      <span class="cat-pill">Resources</span>
+      <div class="track-head">
+        <h2 id="res-title"><span class="t-ko">추천 리소스</span><span class="t-en">Recommended resources</span></h2>
+        <span class="d"><span class="t-ko">강의를 들은 뒤 혼자 만들 때 옆에 두고 보는 자료</span><span class="t-en">Keep these open when you build on your own after class</span></span>
+      </div>
+      <a class="res" href="../ui-glossary/">
+        <span class="res-art" aria-hidden="true">
+          <svg viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <rect x="6" y="8" width="108" height="74" rx="8" fill="currentColor" fill-opacity=".08"/><path d="M6 22h108"/>
+            <circle cx="15" cy="15" r="2" fill="currentColor"/><circle cx="22" cy="15" r="2" fill="currentColor"/><circle cx="29" cy="15" r="2" fill="currentColor"/>
+            <rect x="16" y="32" width="38" height="9" rx="3" fill="currentColor"/><rect x="16" y="48" width="38" height="24" rx="5"/>
+            <rect x="62" y="32" width="42" height="18" rx="9"/><path d="M68 41h30"/><rect x="62" y="56" width="42" height="16" rx="4" fill="currentColor" fill-opacity=".3"/>
+          </svg>
+        </span>
+        <span class="res-body">
+          <span class="res-k">Vibe Coding UI Glossary</span>
+          <span class="res-h"><span class="t-ko">바이브코딩 UI 용어집</span><span class="t-en">The UI words to ask AI for</span></span>
+          <span class="res-d"><span class="t-ko">레이아웃·컴포넌트·효과·기초 용어를 그림으로 보고, 바로 복사해 쓰는 AI 요청문과 추천 유튜브 채널·디자인 자료까지 한곳에 모았습니다.</span><span class="t-en">Layout, component, effect and foundation terms with pictures, ready-to-copy AI prompts, a phrasebook, and recommended YouTube channels and design resources.</span></span>
+        </span>
+        <span class="res-go"><span class="t-ko">열기</span><span class="t-en">Open</span> <span aria-hidden="true">→</span></span>
+      </a>
     </div>
   </section>
 
